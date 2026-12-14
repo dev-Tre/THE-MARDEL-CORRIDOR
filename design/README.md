@@ -30,6 +30,22 @@ All doors share one artboard: `viewBox="0 0 1125 2436"`, no fixed width or heigh
 - **Content credentials:** the concept doors carry a C2PA manifest in `<metadata>`. Keep it.
 - **Texture** comes later from Tre (Photoshop): a separate PNG layer per door at 2250 x 4872, with blend mode and opacity noted. Do not bake texture into these SVGs.
 
+## intro/
+
+- `paper.svg`: the lined sheet for the intro (1600 x 1000). The three door-shaped holes are cut with a mask, so whatever sits behind the paper shows through them. "“PORTFOLIO”" is live text in Archivo Expanded 800. Parts: `sheet`, `rules`, `margin`, `tooth` (paper grain), `title`, `hole`.
+
+## vault/
+
+The background of the wall: doors you haven't opened yet, plus things Tre loves.
+
+- `ghost-doors.svg`: three plain door shapes (`ghost-door-plain`, `ghost-door-arched`, `ghost-door-window`) and a `ghost-rail`, as `<symbol>`s. Fill follows `currentColor`, so code tints and fades each one. Each door hangs from a hanger at its top center. Ghost doors are never labeled.
+- `artifacts.svg`: 17 line drawings as `<symbol>`s on a 200 x 200 grid, strokes only, `currentColor`: lounge chair, radio, boot, denim jacket, five-panel cap, round glasses, stereo viewer, film camera, turntable, ring, sewing machine, VHS tape, race car, popcorn bucket, and three buildings (a swooping terminal, a steel-and-glass house, stacked concrete boxes). All are original drawings with no brands.
+- `coming-soon-tape.svg`: two strips of caution tape reading COMING SOON, on the door artboard (1125 x 2436). Lay it over any real room that isn't ready yet; the door underneath gets pixelated in code.
+
+## cursors/
+
+32 x 32 SVG cursors. Each has `data-hotspot` with the click point: `pen-nib` (Graphic, 2 2), `crosshair` (Engineer, 16 16), `pencil` (Story and the intro, 2 30), `viewfinder` (Photographer and Cinematography, 16 16). Use as `cursor: url(pencil.svg) 2 30, auto`.
+
 ### Rebuilding
 
 The files were cleaned from the approved concepts and optimized with SVGO 4 (ids, metadata, titles, shapes and groups kept). If a door changes, re-export from Illustrator and run SVGO with `cleanupIds`, `removeMetadata`, `removeTitle`, `convertShapeToPath`, `mergePaths` and `collapseGroups` turned off.

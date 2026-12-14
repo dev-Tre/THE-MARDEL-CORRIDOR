@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="paper-title" data-asset="intro-paper">
+  <title id="paper-title">Lined school paper with door-shaped punched holes and the word PORTFOLIO</title>
+  <defs>
+    <pattern id="paper-rules" width="1600" height="40" patternUnits="userSpaceOnUse" y="150">
+      <path d="M0 39.5H1600" stroke="#9fb7d9" stroke-width="2"/>
+    </pattern>
+    <!-- door-shaped holes: an arched top over a short shaft, cut out so the page behind shows through -->
+    <mask id="paper-holes">
+      <rect width="1600" height="1000" fill="#fff"/>
+      <g fill="#000">
+        <path data-part="hole" d="M46 230v-38a22 22 0 0 1 44 0v38z"/>
+        <path data-part="hole" d="M46 530v-38a22 22 0 0 1 44 0v38z"/>
+        <path data-part="hole" d="M46 830v-38a22 22 0 0 1 44 0v38z"/>
+      </g>
+    </mask>
+    <filter id="paper-tooth" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="3" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .45  0 0 0 0 .4  0 0 0 0 .32  0 0 0 .06 0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+  </defs>
+  <g mask="url(#paper-holes)">
+    <rect data-part="sheet" width="1600" height="1000" fill="#f7f2e6"/>
+    <rect data-part="rules" width="1600" height="1000" fill="url(#paper-rules)"/>
+    <rect data-part="top-band" width="1600" height="150" fill="#f7f2e6"/>
+    <path data-part="margin" d="M150 0V1000" stroke="#e39a9a" stroke-width="2.5"/>
+    <rect data-part="tooth" width="1600" height="1000" fill="#f7f2e6" filter="url(#paper-tooth)"/>
+  </g>
+  <text data-part="title" class="paper-title" x="860" y="545" text-anchor="middle"
+        style="font-family:var(--font-archivo,'Archivo'),'Arial Black',sans-serif;font-weight:800;font-stretch:125%;font-size:128px;letter-spacing:-1px"
+        fill="#1b1b1b">“PORTFOLIO”</text>
+</svg>
