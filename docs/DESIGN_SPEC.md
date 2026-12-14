@@ -37,10 +37,11 @@ See [inspiration-audit.md](inspiration-audit.md) for the site-by-site reasoning.
 
 | Role | Font |
 |---|---|
-| Site header | Archivo, Expanded width, 800 |
-| Labels, door names, captions, clock | IBM Plex Mono 500 |
-| Body | Instrument Sans 400 |
-| Story and pull quotes | Fraunces (SOFT axis up) |
+| Headers and body | Schibsted Grotesk (600 to 800 for headers, tracking -3%; 400 for body) |
+| Warm accent (a word or phrase, pull quotes, Story) | Fraunces italic, SOFT axis 100 |
+| Labels, door names, index, numbers, clock | Tiny5 (pixel, NeueBit-style; swap for licensed NeueBit if Tre buys it) |
+
+Revised Dec 14, 2026 (Tre APPROVED, from his Pinterest board): Archivo Expanded, IBM Plex Mono and Instrument Sans are retired site-wide. Archivo stays loaded only for the Graphic door's "5".
 
 Each room swaps only the header (body and mono stay):
 
@@ -50,10 +51,35 @@ Each room swaps only the header (body and mono stay):
 | Engineer | IBM Plex Sans Condensed | B612 Mono |
 | Industrial Designer | Barlow Condensed | Architects Daughter |
 | Graphic Designer | Racing Sans One (one headline per screen) | Archivo |
-| Story (center) | Fraunces | Newsreader, Caveat for margin notes |
+| Story (center) | Fraunces | Newsreader, Caveat for margin notes only (never on the door label; the label uses Tre's own scanned handwriting) |
 | Fashion Designer | Bodoni Moda | Jost |
 | Photographer | DM Serif Display | Courier Prime |
 | Cinematography | Instrument Serif italic | Share Tech Mono |
+
+### Measured reference proportions (LOCKED, Dec 14, 2026)
+
+Measured in Figma from html.to.design imports at a 1440 px viewport. Font families in those imports are substituted, so only sizes, spacing and ratios are used. virgilabloh.com/codes and mosbyfiles.com are not measured yet (import limit); add them when Tre captures them.
+
+| Measure | public---domain | canary---yellow | virgilabloh.com | **Corridor uses** |
+|---|---|---|---|---|
+| Side gutter | 12 px | 20 px | 20 px | **20 px** (`--g`) |
+| Metadata / caption size | 11.8 px | 12 px (dominant) | 10 to 13 px | **12 px** IBM Plex Mono, #181818 |
+| Body size | 18 px | n/a | n/a | 16 to 18 px |
+| Headline | n/a | 64 px, tracking -3%, line-height 88% | 85 px, tracking -4%, line-height 90% | **64 px** Archivo Expanded 800, -3%, 0.88 |
+| Hero / wordmark | 34 px clock | 120 px footer, -3%, line-height 100% | 179 px, -6%, line-height 80% | **120 px** footer wordmark, -3%, 0.9 |
+| Caption : headline ratio | n/a | 1 : 5.3 | 1 : 7 to 1 : 15 | **1 : 5.3** on the wall, up to 1 : 10 in rooms |
+| Rules and strokes | 1 px | 1 px | 1 px | **1 px** at 14% ink |
+| Clock | 34 px, top-left at (77, 72) | 13.7 px in the top bar, y = 20 | n/a | **13 px** mono, top bar, right gutter, viewer's time zone |
+
+### Corridor palette (Dec 14, 2026, replaces the dark #1d1b19 wall)
+
+| Token | Hex | Use |
+|---|---|---|
+| `--wall` | #EFECE6 | Sunlit gallery concrete, fine grain noise, warm daylight wash from the top left |
+| `--rule` | #181818 at 14% | The single 1 px baseline the doors stand on (no floor slab) |
+| `--ink` | #181818 | All corridor metadata, labels, clock |
+
+Light comes from the top left. Doors get a soft 6/6 drop shadow on the wall and a small contact shadow on the baseline. Nothing else: no long floor shadows, no blur panels (`backdrop-filter` is banned).
 
 ### Color (from the approved door concepts)
 
@@ -61,7 +87,7 @@ Each room swaps only the header (body and mono stay):
 |---|---|---|---|
 | Web Developer | Green `#016D53` / `#06453A` | Tan `#A78869` | Red `#D51F26` |
 | Engineer | Graphite `#45474B` / `#2C2E31` | Cream line `#ECD9B3` | Red `#E0412B` |
-| Industrial Designer | Blueprint `#153C6E` / `#1F5394` | Paper `#E7EEF6` | White |
+| Industrial Designer | Light table: frame `#23272C`, glow `#FFFFFF` to `#CDEFFA` | Acetate white at 50% | CAD blue `#0A6CFF`, cyan `#1FA7E0` |
 | Graphic Designer | Checker greys `#A8ADB3` / `#939598` / `#CFCFCF` | Selection blue `#0000FF` | Ink `#1B1B1B` |
 | Story (center) | Orange `#C2602B` | Deep rust `#8C3F17` / `#7A2A10` | Cream `#F3E3C3` |
 | Fashion Designer | Navy `#1D2F52` / `#2E4775` | Bone `#EADFC6` | Orange `#E08A3C` |
@@ -82,7 +108,7 @@ These are built once and used by every room.
 | **View-Master viewer** | Each room opens inside a viewfinder frame with a slight filter look (vignette, warmth, faint grain). Moving between items uses a "click-over" animation. |
 | **Grain layer** | Animated film grain over the whole site, very low opacity. Turns static when motion is reduced. |
 | **Custom cursors** | One per room: pen nib (Graphic), crosshair (Engineer), pencil (Story), viewfinder corners (Photography, Cinematography), default elsewhere. Hidden on touch devices. |
-| **Live clock** | Visitor's local time, IBM Plex Mono, on the wall and in room headers. |
+| **Live clock** | Visitor's local time, Tiny5, top right of the wall and in room headers. |
 | **Scramble text** | Door names and project titles decode like a cipher on hover and on first view. Mono fonts only. |
 | **Mask reveals** | Clip-path reveals that grow from small to big, used for room intros and Story chapters. |
 | **Detail view in place** | Opening a project never loads a new page. It slides out like a file from a cabinet, over the room, and closes back. URL updates so it can be shared. |
@@ -118,6 +144,9 @@ Return visits skip to the wall with a short fade. Reduced motion: paper fades in
 - Eight doors. The Story door sits in the center and is larger. Order left to right is set in Sanity (proposed, not final: Web Developer, Engineer, Industrial, **Story**, Fashion, Graphic, Photographer, Cinematography).
 - Hover: door name scrambles in, the door leans slightly forward. Click: that door's entry transition.
 - Live clock and a horizontal ticker of recent work along the baseboard.
+- **Quiet corridor (Dec 14, round 2, Tre APPROVED):** at least 70% of the screen is empty wall. Doors are 200 px wide (Story 250 px) with 140 px gaps, standing on one 1 px baseline at 72% of the viewport height; vertical scroll drives a horizontal pan with pointer tilt up to ±4°. The intro ("Hey, I'm Tre.") is the first thing on the track and pans away. An every : second-style numbered index (01 to 09, Tiny5) sits bottom right and highlights the door in view. The door in view shows its `01 // WEB DEVELOPER` label, which cipher-scrambles in. The hall ends with one pixelated "09 // MORE TO COME" door under the caution tape.
+- **Removed from the wall:** the ghost-door rails and the floating artifacts. The artifacts move to a "Things I love" catalog page laid out like a Popeye spread, with Tre's real photos.
+- **Door family rule:** every door follows the Web Developer and Graphic doors: flat fills, two planes (slab and raised part), the Graphic door's own shadow (offset 7/7, blur 5) plus a 1 px top-left rim, and one tight inner shadow for recesses. No chrome or multi-stop gradients (the Industrial light-table glow is the one exception, because it is light). At least 45% of each slab stays empty, and each door carries one or two insider details only. Each door has two empty texture slots, `[door]-material` (multiply) and `[door]-wear` (screen), at 2250 x 4872.
 
 ### 5.3 Phone version
 

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="ghost-title" data-asset="ghost-doors">
+  <title id="ghost-title">Three plain background doors hanging from an overhead rail</title>
+  <!-- Each <symbol> is one ghost door. Fill follows CSS color, so code can tint and fade each one. -->
+  <defs>
+    <symbol id="ghost-door-plain" viewBox="0 0 300 760">
+      <path d="M150 0v40" stroke="currentColor" stroke-width="6" opacity=".7"/>
+      <rect x="138" y="30" width="24" height="18" rx="4" fill="currentColor" opacity=".7"/>
+      <rect x="20" y="60" width="260" height="700" rx="6" fill="currentColor"/>
+      <rect x="55" y="110" width="190" height="230" rx="12" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="6"/>
+      <rect x="55" y="400" width="190" height="300" rx="12" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="6"/>
+      <circle cx="250" cy="420" r="13" fill="#000" fill-opacity=".22"/>
+    </symbol>
+    <symbol id="ghost-door-arched" viewBox="0 0 300 760">
+      <path d="M150 0v40" stroke="currentColor" stroke-width="6" opacity=".7"/>
+      <rect x="138" y="30" width="24" height="18" rx="4" fill="currentColor" opacity=".7"/>
+      <path d="M20 760V190a130 130 0 0 1 260 0v570z" fill="currentColor"/>
+      <path d="M70 330V200a80 80 0 0 1 160 0v130z" fill="#000" fill-opacity=".16"/>
+      <rect x="60" y="470" width="180" height="40" rx="20" fill="#000" fill-opacity=".16"/>
+      <circle cx="250" cy="440" r="13" fill="#000" fill-opacity=".22"/>
+    </symbol>
+    <symbol id="ghost-door-window" viewBox="0 0 300 760">
+      <path d="M150 0v40" stroke="currentColor" stroke-width="6" opacity=".7"/>
+      <rect x="138" y="30" width="24" height="18" rx="4" fill="currentColor" opacity=".7"/>
+      <rect x="20" y="60" width="260" height="700" rx="6" fill="currentColor"/>
+      <circle cx="150" cy="210" r="70" fill="#000" fill-opacity=".16"/>
+      <rect x="40" y="380" width="220" height="30" rx="15" fill="#000" fill-opacity=".16"/>
+      <circle cx="250" cy="460" r="13" fill="#000" fill-opacity=".22"/>
+    </symbol>
+    <symbol id="ghost-rail" viewBox="0 0 1200 20">
+      <rect width="1200" height="8" y="6" rx="4" fill="currentColor"/>
+    </symbol>
+  </defs>
+  <!-- preview layout only -->
+  <use href="#ghost-rail" x="0" y="40" width="1200" height="20" color="#6b625a"/>
+  <use href="#ghost-door-plain" x="120" y="50" width="300" height="760" color="#3a5a73"/>
+  <use href="#ghost-door-arched" x="450" y="50" width="300" height="760" color="#8c5a3a"/>
+  <use href="#ghost-door-window" x="780" y="50" width="300" height="760" color="#4b6a4f"/>
+</svg>
