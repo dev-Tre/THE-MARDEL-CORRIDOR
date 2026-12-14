@@ -18,7 +18,7 @@
 
 | Asset | Who | Format | Status |
 |---|---|---|---|
-| Textured versions of all 8 doors | Tre (Photoshop) | SVG + layered PSD, 1125 x 2436 | Concepts approved, texture pending |
+| Textured versions of all 8 doors | Tre (Photoshop) | Per door: the clean SVG (1125 x 2436) + texture exported as its own layer(s), PNG at 2x (2250 x 4872), with each layer's blend mode and opacity noted. PSD as backup reference. | Concepts approved, texture pending |
 | Intro light streaks | Claude (code) | Canvas or WebGL | Reference saved |
 | Ruled paper texture with door-shaped holes | Claude, with a real paper scan from Tre if wanted | SVG + texture JPEG | Not started |
 | Pencil stroke paths for drawing the Story door | Claude (from the Story door SVG) | SVG paths | Not started |
