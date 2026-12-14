@@ -65,6 +65,7 @@
 | Photos from across Tre's life, one or more per chapter | Tre | JPEG (phone photos of prints are fine) | Not started |
 | Verses, each with Tre's why | Tre | Text | Not started |
 | Margin notes | Tre and Claude | Text | Not started |
+| Door label handwriting: "my story" in Tre's own marker, for the taped journal label (`#story-handwriting` placeholder) | Tre | SVG (scan, then Image Trace or a vector pen pass), black on transparent | Not started |
 
 ## Fashion Designer
 

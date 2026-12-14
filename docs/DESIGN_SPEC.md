@@ -50,10 +50,35 @@ Each room swaps only the header (body and mono stay):
 | Engineer | IBM Plex Sans Condensed | B612 Mono |
 | Industrial Designer | Barlow Condensed | Architects Daughter |
 | Graphic Designer | Racing Sans One (one headline per screen) | Archivo |
-| Story (center) | Fraunces | Newsreader, Caveat for margin notes |
+| Story (center) | Fraunces | Newsreader, Caveat for margin notes only (never on the door label; the label uses Tre's own scanned handwriting) |
 | Fashion Designer | Bodoni Moda | Jost |
 | Photographer | DM Serif Display | Courier Prime |
 | Cinematography | Instrument Serif italic | Share Tech Mono |
+
+### Measured reference proportions (LOCKED, Dec 14, 2026)
+
+Measured in Figma from html.to.design imports at a 1440 px viewport. Font families in those imports are substituted, so only sizes, spacing and ratios are used. virgilabloh.com/codes and mosbyfiles.com are not measured yet (import limit); add them when Tre captures them.
+
+| Measure | public---domain | canary---yellow | virgilabloh.com | **Corridor uses** |
+|---|---|---|---|---|
+| Side gutter | 12 px | 20 px | 20 px | **20 px** (`--g`) |
+| Metadata / caption size | 11.8 px | 12 px (dominant) | 10 to 13 px | **12 px** IBM Plex Mono, #181818 |
+| Body size | 18 px | n/a | n/a | 16 to 18 px |
+| Headline | n/a | 64 px, tracking -3%, line-height 88% | 85 px, tracking -4%, line-height 90% | **64 px** Archivo Expanded 800, -3%, 0.88 |
+| Hero / wordmark | 34 px clock | 120 px footer, -3%, line-height 100% | 179 px, -6%, line-height 80% | **120 px** footer wordmark, -3%, 0.9 |
+| Caption : headline ratio | n/a | 1 : 5.3 | 1 : 7 to 1 : 15 | **1 : 5.3** on the wall, up to 1 : 10 in rooms |
+| Rules and strokes | 1 px | 1 px | 1 px | **1 px** at 14% ink |
+| Clock | 34 px, top-left at (77, 72) | 13.7 px in the top bar, y = 20 | n/a | **13 px** mono, top bar, right gutter, viewer's time zone |
+
+### Corridor palette (Dec 14, 2026, replaces the dark #1d1b19 wall)
+
+| Token | Hex | Use |
+|---|---|---|
+| `--wall` | #EFECE6 | Sunlit gallery concrete, fine grain noise, warm daylight wash from the top left |
+| `--floor` | #E3DFD7 | Pale concrete floor, 22% of the viewport height |
+| `--ink` | #181818 | All corridor metadata, labels, clock |
+
+Light comes from the top left everywhere: doors cast a soft offset shadow on the wall, a contact shadow at the floor line and a long blurred shadow across the floor to the lower right.
 
 ### Color (from the approved door concepts)
 
@@ -118,6 +143,9 @@ Return visits skip to the wall with a short fade. Reduced motion: paper fades in
 - Eight doors. The Story door sits in the center and is larger. Order left to right is set in Sanity (proposed, not final: Web Developer, Engineer, Industrial, **Story**, Fashion, Graphic, Photographer, Cinematography).
 - Hover: door name scrambles in, the door leans slightly forward. Click: that door's entry transition.
 - Live clock and a horizontal ticker of recent work along the baseboard.
+- **Scale and staging (Dec 14 rebuild):** doors 240 px wide (Story 300 px) with 120 px gaps on a horizontally panning track; vertical scroll drives the pan. Pointer tilt is at most ±4°, with parallax layers: ghost-door vault 0.2x, artifacts 0.25x / 0.4x / 0.6x by depth. Floor labels read `01 // WEB DEVELOPER` in IBM Plex Mono 12 px and cipher-scramble in on view and on hover.
+- **Artifacts** are duotone halftone image slots (not line icons) at three depths: near (no blur), mid (1.5 px blur), far (3 px blur). Tre supplies the real images later.
+- **Door depth:** every door uses the same 4-plane top-left light as the Graphic door: raised parts get a blurred offset cast shadow plus a 1 px rim light, recesses get an inner shadow, labels are debossed. Each door has two empty texture slots, `[door]-material` (multiply) and `[door]-wear` (screen), at 2250 x 4872.
 
 ### 5.3 Phone version
 

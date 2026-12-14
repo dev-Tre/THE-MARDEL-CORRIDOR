@@ -2,7 +2,7 @@
 
 Production art for THE MARDEL CORRIDOR. Phase 2 output. The app (Phase 4) copies what it needs from here into `public/` or imports it as inline SVG.
 
-Open `preview.html` in a browser to see every door on the wall and the Story door sketch drawing itself.
+Open `preview.html` in a browser to walk the sunlit corridor: all eight doors on a horizontal pan, tilt parallax, the ghost-door vault, halftone artifact slots and a coming-soon demo.
 
 ## doors/
 
@@ -23,6 +23,9 @@ All doors share one artboard: `viewBox="0 0 1125 2436"`, no fixed width or heigh
 ### Conventions
 
 - **Every id is prefixed with the door's key** (`engineer-main-panel`, `story-arched-window`), so all eight doors can sit inline on one page without clashing.
+- **Depth (Dec 14 rebuild):** each door defines four filters, `[door]-raised` (blurred offset cast shadow + 1 px top-left rim light), `[door]-lift` (soft drop), `[door]-inset` (inner shadow + lower-right highlight) and `[door]-deboss`. Light always comes from the top left, matching the Graphic door's 7/7 shadow offset. The Graphic door is Tre's and is not changed (only its title id was fixed). The Web Developer door keeps its silhouette; it gained an inset screen well and raised hardware.
+- **Texture slots:** each door ends with `<g data-part="texture" clip-path="url(#[door]-silhouette)">` holding two empty `<image>`s, `data-slot="material"` (multiply) and `data-slot="wear"` (screen), sized to the full artboard. Code sets `href` from `data-src` (`textures/[door]-material.webp`, `textures/[door]-wear.webp`) once Tre's 2250 x 4872 layers exist.
+- **Story label:** the taped journal label holds a placeholder rect `#story-handwriting`. It is replaced by Tre's scanned marker handwriting ("my story"), never a font.
 - **Named parts** carry `data-part` so code can find them without knowing ids: `door-slab`, `header-band`, `header-top`, `header-plaque`, `main-panel`, `push-bar`, `knob-plate`, and on the Story door `arched-window`, `quote-plaque`, `lower-panel`. The Web Developer and Graphic doors come from Illustrator and are not split into parts yet.
 - **Animation hooks** use `data-anim`. The Engineer gears are `data-anim="spin"` and `data-anim="spin-reverse"` with their own `transform-origin`, so rotating them needs only a CSS transform.
 - **Text** stays live (`class="door-text"`) and its `font-family` reads the `next/font` CSS variables first (`--font-fraunces`, `--font-share-tech-mono`, `--font-archivo`), falling back to the font name.
@@ -39,7 +42,7 @@ All doors share one artboard: `viewBox="0 0 1125 2436"`, no fixed width or heigh
 The background of the wall: doors you haven't opened yet, plus things Tre loves.
 
 - `ghost-doors.svg`: three plain door shapes (`ghost-door-plain`, `ghost-door-arched`, `ghost-door-window`) and a `ghost-rail`, as `<symbol>`s. Fill follows `currentColor`, so code tints and fades each one. Each door hangs from a hanger at its top center. Ghost doors are never labeled.
-- `artifacts.svg`: 17 line drawings as `<symbol>`s on a 200 x 200 grid, strokes only, `currentColor`: lounge chair, radio, boot, denim jacket, five-panel cap, round glasses, stereo viewer, film camera, turntable, ring, sewing machine, VHS tape, race car, popcorn bucket, and three buildings (a swooping terminal, a steel-and-glass house, stacked concrete boxes). All are original drawings with no brands.
+- Artifacts are no longer line drawings (removed Dec 14). They are duotone halftone image slots built in code (see `preview.html`), at three depths, waiting for Tre's real images: Eames lounge chair, Rams-style radio, work boot, denim jacket, five-panel cap, round glasses, View-Master, film camera, turntable, silver ring, sewing machine, VHS tape, toy race car, popcorn bucket and three buildings.
 - `coming-soon-tape.svg`: two strips of caution tape reading COMING SOON, on the door artboard (1125 x 2436). Lay it over any real room that isn't ready yet; the door underneath gets pixelated in code.
 
 ## cursors/
@@ -48,4 +51,4 @@ The background of the wall: doors you haven't opened yet, plus things Tre loves.
 
 ### Rebuilding
 
-The files were cleaned from the approved concepts and optimized with SVGO 4 (ids, metadata, titles, shapes and groups kept). If a door changes, re-export from Illustrator and run SVGO with `cleanupIds`, `removeMetadata`, `removeTitle`, `convertShapeToPath`, `mergePaths` and `collapseGroups` turned off.
+The Web Developer and Graphic files were cleaned from Tre's Illustrator exports; the other six were rebuilt by script on Dec 14. All are optimized with SVGO 4 (ids, metadata, titles, shapes and groups kept). If a door changes, re-export from Illustrator and run SVGO with `cleanupIds`, `removeMetadata`, `removeTitle`, `convertShapeToPath`, `mergePaths` and `collapseGroups` turned off.

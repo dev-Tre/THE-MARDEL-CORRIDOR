@@ -48,7 +48,8 @@ docs/                        spec, asset checklist, audit
 ## Build rules
 
 - **Fonts** load only through `next/font/google`, using the locked list in DESIGN_SPEC section 3. Do not add fonts.
-- **Colors** come from the room palettes in DESIGN_SPEC section 3, set as Tailwind theme tokens per room.
+- **Colors** come from the room palettes in DESIGN_SPEC section 3, set as Tailwind theme tokens per room. The corridor is sunlit concrete (#EFECE6 wall, #E3DFD7 floor, #181818 ink), not dark.
+- **Proportions** (gutters, type sizes, tracking, rules, clock) follow the locked "Measured reference proportions" table in DESIGN_SPEC section 3. Do not eyeball them.
 - **Content** always comes from Sanity. Never hardcode project text, images or story copy in components.
 - **Video** is WebM with an MP4 fallback. Never GIF. Lazy-load, muted, short loops.
 - **Motion** must respect `prefers-reduced-motion` with a plain fallback that keeps every feature usable.
