@@ -1,0 +1,87 @@
+:root {
+  color-scheme: light;
+  --wall: #efece6;
+  --ink: #181818;
+  --rule: rgb(24 24 24 / 14%);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--ink);
+  font: 16px/1.5 "Schibsted Grotesk", system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+main {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: auto minmax(0, 280px);
+  justify-content: center;
+  align-items: end;
+  gap: clamp(28px, 6vw, 96px);
+  padding: 20px 20px 0;
+  /* The 1px line the door stands on. */
+  background: linear-gradient(var(--rule), var(--rule)) 0 calc(100% - 40px) / 100% 1px no-repeat;
+}
+
+/* The door itself is 1028 x 2269 px, starting 49 px in and 98 px down on Tre's 1125 x 2436 artboard.
+   .art is the whole artboard, so everything inside uses the artboard's own coordinates. */
+.door {
+  position: relative;
+  height: min(calc(100svh - 72px), 1000px);
+  aspect-ratio: 1028 / 2269;
+  margin-bottom: 40px;
+}
+.art {
+  position: absolute;
+  left: -4.767%;
+  top: -4.319%;
+  width: 109.436%;
+  aspect-ratio: 1125 / 2436;
+  container-type: inline-size;
+}
+.art > img:first-child, .glass, .glass img { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* The lit panel inside the frame. Anything that runs past it is trimmed at the frame. */
+.glass { clip-path: inset(6.240% 9.244% 5.090% 9.244% round .5cqw); }
+
+/* The drawings fade out before they reach the title block, so the name stays readable. */
+.drawings {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(#000 76%, transparent 84%);
+  mask-image: linear-gradient(#000 76%, transparent 84%);
+}
+
+/* Three drawings stacked upwards, with the first one again on top so the loop has no jump.
+   Each holds still for a moment, then the next one rolls down into place. */
+.roll { position: absolute; inset: 0; animation: roll 16.5s cubic-bezier(.6, 0, .2, 1) infinite; will-change: transform; }
+.roll img:nth-child(2) { top: -100%; }
+.roll img:nth-child(3) { top: -200%; }
+.roll img:nth-child(4) { top: -300%; }
+@keyframes roll {
+  0%, 21% { transform: translateY(0); }
+  33.333%, 54.333% { transform: translateY(100%); }
+  66.667%, 87.667% { transform: translateY(200%); }
+  100% { transform: translateY(300%); }
+}
+
+.plate { position: absolute; left: 79.556%; top: 52.545%; width: 13.778%; }
+
+aside { align-self: center; padding-bottom: 40px; }
+h1 { margin: 0 0 8px; font-size: 32px; line-height: 1.05; letter-spacing: -.03em; font-weight: 700; }
+p { margin: 0; }
+
+/* Without motion the door is exactly as drawn. */
+@media (prefers-reduced-motion: reduce) {
+  .roll { animation: none; }
+}
+
+@media (max-width: 640px) {
+  main { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0; background: none; }
+  .door { height: auto; width: min(100%, 340px); margin-bottom: 0; }
+  aside { width: 100%; padding: 24px 0 40px; border-top: 1px solid var(--rule); }
+}

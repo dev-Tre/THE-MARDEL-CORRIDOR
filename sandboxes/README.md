@@ -40,3 +40,32 @@ All artwork is Tre's, taken as is from the finished doors file (`Designed Doors.
 - The green dashes run along the four bands Tre drew. The head doesn't move.
 - On the circuit panel, the three cream dots run the wire as current, going out of sight inside the parts. The LED rays blink in turn, the red dot pulses, and the scope line draws itself from AC wave to flat DC.
 - Almost all of it is CSS. Only the current uses `door.js`. With reduced motion, the door is exactly as drawn.
+
+## Web Developer (door 1)
+
+- The three heads each turn slowly all the way around, 16 seconds a turn, starting a little apart.
+- Each head is a stack of the same picture, like the sofa logo. `DEPTH` in `door.js` sets how thick it looks. A plain grey strip through the middle keeps it from vanishing when it is exactly side-on.
+- With reduced motion, the door is exactly as drawn.
+
+## Fashion Designer (door 3)
+
+- The sixteen measuring tapes slide out and back along the slopes they were drawn on, half from each side. The hoodie shows a second, brighter set of the same tapes, as in the artwork, so both move together.
+- The mannequins pop up and pose under a mouse, a tap, or the keyboard: hand on heart, hands on hips, and a wave.
+- The zipper is the knob. Pressing it runs the pull down, the teeth part above it, and the door opens. Pressing the open door, or Escape, zips it back up.
+- With reduced motion, the tapes stay as drawn, the mannequins change pose without moving, and the door fades.
+
+**Notes**
+
+- The mannequin is Tre's photo cut at its own wooden joints: head, upper arm, forearm. The small patch of thigh hidden behind the hand is filled with wood copied from just below it.
+- The navy behind the door is the Fashion color from the spec, until the room is built.
+
+## Industrial Designer (door 5)
+
+- Three of Tre's drawings roll down through the lit panel, one at a time: Twist Top as laid out on the door, the metal button, and the DNA chain. Each holds for about 3.5 seconds. It is all CSS.
+- The drawings, the title block and the blue ruler lines are trimmed at the frame. The drawings fade before they reach the title block, so the name stays readable.
+- `metal-button.svg` and `dna-chain.svg` come straight from Tre's DWG files, drawn in the door's own blue.
+- With reduced motion, the Twist Top drawing stays still.
+
+**Notes**
+
+- The diameter sign in the Twist Top dimensions shows as a crossed box in the source file, because its font has no such character. It needs a fix in Illustrator.
