@@ -1,0 +1,87 @@
+:root {
+  color-scheme: light;
+  --wall: #efece6;
+  --ink: #181818;
+  --rule: rgb(24 24 24 / 14%);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--ink);
+  font: 16px/1.5 "Schibsted Grotesk", system-ui, sans-serif;
+}
+
+main {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: auto minmax(0, 280px);
+  justify-content: center;
+  align-items: end;
+  gap: clamp(28px, 6vw, 96px);
+  padding: 20px 20px 0;
+  /* The 1px line the door stands on. */
+  background: linear-gradient(var(--rule), var(--rule)) 0 calc(100% - 40px) / 100% 1px no-repeat;
+}
+
+/* Placed from the Illustrator artboard: the door is 1027 x 2270 px of a 1125 x 2436 page.
+   Every position below is a share of that door, so it scales to any width. */
+.door {
+  position: relative;
+  height: min(calc(100svh - 72px), 1000px);
+  aspect-ratio: 1027.31 / 2270.41;
+  margin-bottom: 40px;
+  container-type: inline-size;
+}
+
+.slab { position: absolute; inset: 0; background: #231f20; }
+
+.screen, .static {
+  position: absolute;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+}
+.static { pointer-events: none; }
+.top { top: 0; height: 33.936%; }
+.middle { left: -.167%; width: 100.334%; top: 37.311%; height: 34.049%; }
+.bottom { top: 74.735%; height: 25.265%; }
+
+/* The button box never turns, so the logo stays easy to press when it is edge-on. */
+.switch {
+  position: absolute;
+  left: 18.851%;
+  top: 60.909%;
+  width: 59.086%;
+  aspect-ratio: 607 / 510;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 220cqw;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.switch:focus-visible { outline: 3px solid #f0ea1e; outline-offset: 4px; }
+
+.logo, .logo i { position: absolute; inset: 0; pointer-events: none; }
+.logo { transform-style: preserve-3d; will-change: transform; }
+.logo i { background: url("assets/logo-sofa.webp") center / 100% 100% no-repeat; }
+.logo .shadowed { background-image: url("assets/logo-sofa.webp"), url("assets/logo-shadow.webp"); background-size: 100% 100%; }
+
+aside { align-self: center; padding-bottom: 40px; }
+h1 { margin: 0 0 8px; font-size: 32px; line-height: 1.05; letter-spacing: -.03em; font-weight: 700; }
+p { margin: 0; }
+
+@media (max-width: 640px) {
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 0;
+    background: none;
+  }
+  .door { height: auto; width: min(100%, 340px); margin-bottom: 0; }
+  aside { width: 100%; padding: 24px 0 40px; border-top: 1px solid var(--rule); }
+}

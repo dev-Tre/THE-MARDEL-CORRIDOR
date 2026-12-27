@@ -1,0 +1,132 @@
+:root {
+  color-scheme: light;
+  --wall: #efece6;
+  --ink: #181818;
+  --rule: rgb(24 24 24 / 14%);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--ink);
+  font: 16px/1.5 "Schibsted Grotesk", system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+main {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: auto minmax(0, 280px);
+  justify-content: center;
+  align-items: end;
+  gap: clamp(28px, 6vw, 96px);
+  padding: 20px 20px 0;
+  /* The 1px line the door stands on. */
+  background: linear-gradient(var(--rule), var(--rule)) 0 calc(100% - 40px) / 100% 1px no-repeat;
+}
+
+/* The door itself is 1028 x 2269 px, starting 48 px in and 83 px down on Tre's 1125 x 2436 artboard.
+   .art is the whole artboard, so everything inside uses the artboard's own coordinates. */
+.door {
+  position: relative;
+  height: min(calc(100svh - 72px), 1000px);
+  aspect-ratio: 1028 / 2269;
+  margin-bottom: 40px;
+}
+.art {
+  position: absolute;
+  left: -4.669%;
+  top: -3.658%;
+  width: 109.436%;
+  aspect-ratio: 1125 / 2436;
+  container-type: inline-size;
+}
+.art > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* The search bar. The gold belongs to the whole line, not to each letter, so the light sweeps across the words. */
+.search {
+  position: absolute;
+  left: 26.667%;
+  top: 12.315%;
+  width: 43.2%;
+  height: 5.255%;
+  display: flex;
+  align-items: center;
+  white-space: pre;
+  font: 700 4.4cqw/1 "JetBrains Mono", ui-monospace, monospace;
+  color: transparent;
+  background: linear-gradient(105deg, #cf9d3f 0 38%, #f0c96a 44%, #fffbe6 50%, #f0c96a 56%, #cf9d3f 62% 100%) 100% 0 / 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: sheen 3.2s linear infinite;
+}
+@keyframes sheen { to { background-position: 0 0; } }
+.caret { width: .09em; height: 1.05em; margin-left: .08em; background: #e8bd5c; animation: caret 1.06s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+
+/* The empty screen in the middle of the door, 870 x 488 px on the artboard. */
+.game {
+  position: absolute;
+  left: 11.289%;
+  top: 28.941%;
+  width: 77.333%;
+  aspect-ratio: 870 / 488;
+  padding: 0;
+  border: 0;
+  border-radius: 4.85cqw;
+  overflow: hidden;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.game:focus-visible { outline: 2px solid #a7886a; outline-offset: 2px; }
+.game canvas { display: block; width: 100%; height: 100%; }
+
+/* One slow turn every 16 seconds. The heads start a little apart so they never all go thin at once. */
+.head {
+  position: absolute;
+  width: 23.378%;
+  aspect-ratio: 526 / 746;
+  transform-style: preserve-3d;
+  animation: turn 16s linear infinite;
+  will-change: transform;
+}
+@keyframes turn {
+  from { transform: perspective(220cqw) rotateY(0deg); }
+  to { transform: perspective(220cqw) rotateY(360deg); }
+}
+.head i { position: absolute; inset: 0; background: url("assets/head.webp") 0 0 / 100% 100% no-repeat; }
+.head .shadowed { background-image: url("assets/head.webp"), url("assets/head-shadow.webp"); background-size: 100% 100%; }
+/* The head's grey through the middle, so it keeps its thickness for the moment it is exactly side-on. */
+.head::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 1.5cqw);
+  width: 3cqw;
+  top: 2%;
+  bottom: 3%;
+  background: #65686d;
+  transform: rotateY(90deg);
+}
+
+aside { align-self: center; padding-bottom: 40px; }
+h1 { margin: 0 0 8px; font-size: 32px; line-height: 1.05; letter-spacing: -.03em; font-weight: 700; }
+p { margin: 0; }
+
+/* Without motion the door is exactly as drawn. */
+@media (prefers-reduced-motion: reduce) {
+  .head, .search, .caret { animation: none; }
+  .caret { display: none; }
+  .search { background-position: 50% 0; }
+  .head i { transform: none !important; }
+  .head::before { display: none; }
+}
+
+@media (max-width: 640px) {
+  main { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 0; background: none; }
+  .door { height: auto; width: min(100%, 340px); margin-bottom: 0; }
+  aside { width: 100%; padding: 24px 0 40px; border-top: 1px solid var(--rule); }
+}

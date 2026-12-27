@@ -19,9 +19,9 @@
 | Asset | Who | Format | Status |
 |---|---|---|---|
 | Textured versions of all 8 doors | Tre (Photoshop) | Per door: the clean SVG (1125 x 2436) + texture exported as its own layer(s), PNG at 2x (2250 x 4872), with each layer's blend mode and opacity noted. PSD as backup reference. | Concepts approved, texture pending |
-| Intro light streaks | Claude (code) | Canvas or WebGL | Reference saved |
-| Ruled paper texture with door-shaped holes | Claude, with a real paper scan from Tre if wanted | SVG + texture JPEG | Not started |
-| Pencil stroke paths for drawing the Story door | Claude (from the Story door SVG) | SVG paths | Not started |
+| Intro light streaks | Claude (code) | Canvas | Built in 4A |
+| Ruled paper texture with door-shaped holes | Claude, with a real paper scan from Tre if wanted | SVG + texture JPEG | Built in 4A in code; no scan used |
+| Pencil stroke paths for drawing the Story door | Claude (from the Story door SVG) | SVG paths | Built in 4A |
 | Grain texture | Claude | Small tiling PNG or shader | Not started |
 | Custom cursors (pen nib, crosshair, pencil, viewfinder) | Claude | SVG | Not started |
 | Favicon and share image | Claude drafts, Tre approves | SVG, PNG 1200 x 630 | Not started |
@@ -65,6 +65,7 @@
 | Photos from across Tre's life, one or more per chapter | Tre | JPEG (phone photos of prints are fine) | Not started |
 | Verses, each with Tre's why | Tre | Text | Not started |
 | Margin notes | Tre and Claude | Text | Not started |
+| Door label handwriting: "my story" in Tre's own marker, for the taped journal label (`#story-handwriting` placeholder) | Tre | SVG (scan, then Image Trace or a vector pen pass), black on transparent | Not started |
 
 ## Fashion Designer
 

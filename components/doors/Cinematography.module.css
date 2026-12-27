@@ -1,0 +1,34 @@
+.slab { position: absolute; inset: 0; background: #231f20; }
+
+.screen, .static {
+  position: absolute;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+}
+.static { pointer-events: none; }
+.top { top: 0; height: 33.936%; }
+.middle { left: -.167%; width: 100.334%; top: 37.311%; height: 34.049%; }
+.bottom { top: 74.735%; height: 25.265%; }
+
+/* The button box never turns, so the logo stays easy to press when it is edge-on. */
+.switch {
+  position: absolute;
+  left: 18.851%;
+  top: 60.909%;
+  width: 59.086%;
+  aspect-ratio: 607 / 510;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  perspective: 220cqw;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.switch:focus-visible { outline: 3px solid #f0ea1e; outline-offset: 4px; }
+
+.logo, .logo i { position: absolute; inset: 0; pointer-events: none; }
+.logo { transform-style: preserve-3d; will-change: transform; }
+.logo i { background: url("/doors/cinematography/logo-sofa.webp") center / 100% 100% no-repeat; }
+.logo .shadowed { background-image: url("/doors/cinematography/logo-sofa.webp"), url("/doors/cinematography/logo-shadow.webp"); background-size: 100% 100%; }

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Web Developer door sandbox</title>
+<meta name="claude:search" content="Motion sandbox for the Web Developer door of a portfolio site. A tall door in the style of an old computer desktop, with web development typing itself in gold in the search bar, with a small playable runner game on its screen and three grey line-drawn heads wearing green dashed bands, each turning slowly all the way around. The page is a pale concrete wall with the door standing on a thin line.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&family=Tiny5&family=JetBrains+Mono:wght@700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="door" aria-label="Web Developer door">
+    <div class="art">
+      <img src="assets/door.webp" alt="">
+      <div class="search" aria-hidden="true"><span id="typed">web development</span><i class="caret"></i></div>
+      <button class="game" id="game" type="button" aria-label="Runner game. Press to jump."><canvas id="screen"></canvas></button>
+      <div class="head" style="left:17.067%;top:67.939%"></div>
+      <div class="head" style="left:38.622%;top:80.480%;animation-delay:-1.5s"></div>
+      <div class="head" style="left:59.111%;top:67.713%;animation-delay:-3s"></div>
+    </div>
+  </section>
+  <aside>
+    <h1>Web Developer</h1>
+    <p>Press the screen, or the space bar, to jump the keyholes.</p>
+  </aside>
+</main>
+<script src="door.js"></script>
+<script src="game.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cinematography door sandbox</title>
+<meta name="claude:search" content="Motion sandbox for the Cinematography door of a portfolio site. Three film clips play inside a tall black door, and a yellow and black sofa logo spins in the middle. Press the logo to shut the clips off like an old television, with static that collapses to a dot, and press again to bring them back. The page is a pale concrete wall with the door standing on a thin line.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="door" id="door" aria-label="Cinematography door">
+    <div class="slab"></div>
+    <video class="screen top" muted loop playsinline preload="none" poster="assets/frame-top.webp" aria-label="The Second Advent, silent clip">
+      <source src="assets/clip-top.webm" type="video/webm"><source src="assets/clip-top.mp4" type="video/mp4">
+    </video>
+    <canvas class="static top" width="360" height="270" aria-hidden="true"></canvas>
+    <video class="screen middle" muted loop playsinline preload="none" poster="assets/frame-middle.webp" aria-label="The Making of The Faith Surfer, silent clip">
+      <source src="assets/clip-middle.webm" type="video/webm"><source src="assets/clip-middle.mp4" type="video/mp4">
+    </video>
+    <canvas class="static middle" width="360" height="270" aria-hidden="true"></canvas>
+    <video class="screen bottom" muted loop playsinline preload="none" poster="assets/frame-bottom.webp" aria-label="The Making of The Faith Surfer, second silent clip">
+      <source src="assets/clip-bottom.webm" type="video/webm"><source src="assets/clip-bottom.mp4" type="video/mp4">
+    </video>
+    <canvas class="static bottom" width="480" height="270" aria-hidden="true"></canvas>
+    <button class="switch" id="switch" type="button" aria-label="Play the clips" aria-pressed="false">
+      <span class="logo" id="logo"></span>
+    </button>
+  </section>
+
+  <aside>
+    <h1>Cinematography</h1>
+    <p id="hint" aria-live="polite">Press the sofa logo to turn the clips off.</p>
+  </aside>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="door.js"></script>
+</body>
+</html>
