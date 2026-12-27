@@ -45,8 +45,9 @@ All artwork is Tre's, taken as is from the finished doors file (`Designed Doors.
 
 - The three heads each turn slowly all the way around, 16 seconds a turn, starting a little apart.
 - The screen in the middle holds a small runner game (`game.js`), a nod to the browser one you get with no internet. It is drawn only with this door's own parts: the head runs and jumps the door's keyholes. It plays itself until someone presses, taps, or uses the space bar or up arrow. Five seconds after a crash it goes back to playing itself.
+- The search bar types "web development" in gold with a light sweeping across it, holds for seven seconds, clears and starts again (`search.js`). The font is JetBrains Mono, this door's accent font.
 - Each head is a stack of the same picture, like the sofa logo. `DEPTH` in `door.js` sets how thick it looks. A plain grey strip through the middle keeps it from vanishing when it is exactly side-on.
-- With reduced motion, the heads stay still and the game waits, not moving, until someone presses it.
+- With reduced motion, the heads stay still, the gold words are simply there, and the game waits, not moving, until someone presses it.
 
 ## Fashion Designer (door 3)
 

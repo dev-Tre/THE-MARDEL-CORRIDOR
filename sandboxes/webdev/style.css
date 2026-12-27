@@ -45,6 +45,27 @@ main {
 }
 .art > img { position: absolute; inset: 0; width: 100%; height: 100%; }
 
+/* The search bar. The gold belongs to the whole line, not to each letter, so the light sweeps across the words. */
+.search {
+  position: absolute;
+  left: 26.667%;
+  top: 12.315%;
+  width: 43.2%;
+  height: 5.255%;
+  display: flex;
+  align-items: center;
+  white-space: pre;
+  font: 700 4.4cqw/1 "JetBrains Mono", ui-monospace, monospace;
+  color: transparent;
+  background: linear-gradient(105deg, #cf9d3f 0 38%, #f0c96a 44%, #fffbe6 50%, #f0c96a 56%, #cf9d3f 62% 100%) 100% 0 / 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: sheen 3.2s linear infinite;
+}
+@keyframes sheen { to { background-position: 0 0; } }
+.caret { width: .09em; height: 1.05em; margin-left: .08em; background: #e8bd5c; animation: caret 1.06s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+
 /* The empty screen in the middle of the door, 870 x 488 px on the artboard. */
 .game {
   position: absolute;
@@ -97,7 +118,9 @@ p { margin: 0; }
 
 /* Without motion the door is exactly as drawn. */
 @media (prefers-reduced-motion: reduce) {
-  .head { animation: none; }
+  .head, .search, .caret { animation: none; }
+  .caret { display: none; }
+  .search { background-position: 50% 0; }
   .head i { transform: none !important; }
   .head::before { display: none; }
 }
