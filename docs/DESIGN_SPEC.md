@@ -137,7 +137,7 @@ Reference: `portfolio/references/intro-light-streaks.gif` in the project files.
 5. **Lift.** The drawn door lifts off the page and becomes the real center door.
 6. **Wall.** The paper falls away and the wall opens behind it: the other seven doors slide in on either side.
 
-Return visits skip to the wall with a short fade. Reduced motion: paper fades in, door appears, wall fades in.
+Return visits skip to the wall with a short fade. A small "Replay intro" button at the top of the wall ("Replay" on a phone) plays it again (Tre, Dec 27, 2026). Reduced motion: paper fades in, door appears, wall fades in.
 
 ### 5.2 The wall
 

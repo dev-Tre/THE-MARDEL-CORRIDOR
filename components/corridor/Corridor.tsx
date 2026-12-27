@@ -7,7 +7,7 @@ import { Door } from '@/components/doors/Door';
 import { Clock } from '@/components/global/Clock';
 import { Intro } from '@/components/intro/Intro';
 import { corridor } from '@/content/corridor';
-import { markIntroSeen, useIntroSeen } from '@/lib/intro-seen';
+import { markIntroSeen, replayIntro, useIntroSeen } from '@/lib/intro-seen';
 import { rooms, type RoomSlug } from '@/lib/rooms';
 import { scramble } from '@/lib/scramble';
 import { useReducedMotion } from '@/lib/use-reduced-motion';
@@ -92,6 +92,7 @@ export function Corridor() {
   useLayoutEffect(() => {
     introPlaying.current = !introSeen;
     if (!introSeen) {
+      spacer.current!.style.height = '0';
       camera.current.center = centerOf(HOME);
       draw();
       const redraw = () => { camera.current.center = centerOf(HOME); draw(); };
@@ -181,6 +182,13 @@ export function Corridor() {
     addEventListener('popstate', onPop);
     return () => removeEventListener('popstate', onPop);
   }, [moveCamera]);
+
+  function replay() {
+    // Without the door in the address, the wall ends on Story, where the intro leaves off.
+    history.replaceState(null, '', location.pathname);
+    setActive(HOME);
+    replayIntro();
+  }
 
   // Up close the page stays put, and the panel takes the keyboard.
   useEffect(() => {
@@ -393,8 +401,11 @@ export function Corridor() {
           )}
         </main>
 
-        <header className="absolute inset-x-0 top-0 flex items-center justify-between px-5 py-4">
+        <header className="absolute inset-x-0 top-0 flex items-center justify-between whitespace-nowrap px-5 py-4">
           <span className="text-xs font-semibold uppercase tracking-[.06em]">{corridor.title}</span>
+          {introSeen && !near && (
+            <button type="button" className="pixel relative cursor-pointer p-2 text-[13px] opacity-60 transition-opacity hover:opacity-100 focus-visible:opacity-100" onClick={replay}>Replay<span className="max-[430px]:sr-only"> intro</span></button>
+          )}
           <Clock />
         </header>
       </div>

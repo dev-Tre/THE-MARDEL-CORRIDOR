@@ -22,4 +22,10 @@ export function markIntroSeen() {
   listeners.forEach((changed) => changed());
 }
 
+/** Plays the intro again. A reload in the middle of it still lands on the wall. */
+export function replayIntro() {
+  delete document.documentElement.dataset.intro;
+  listeners.forEach((changed) => changed());
+}
+
 export const useIntroSeen = () => useSyncExternalStore(subscribe, isIntroSeen, () => false);

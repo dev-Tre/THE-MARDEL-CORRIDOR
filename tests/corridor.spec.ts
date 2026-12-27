@@ -47,6 +47,32 @@ test('the intro can be skipped, by button and by Escape', async ({ page }) => {
   await expect(door(page, 'story').getByRole('button')).toBeVisible();
 });
 
+test('the intro can be replayed, left halfway, and replayed to the end', async ({ page }) => {
+  await page.goto('/#fashion-designer');
+  const replay = page.getByRole('button', { name: 'Replay intro' });
+  const scrollTo = (part: number) => page.evaluate((f) => window.scrollTo(0, f * document.documentElement.scrollHeight), part);
+  const wallIsWhole = async () => {
+    await expect(intro(page)).toHaveCount(0);
+    await expect(door(page, 'story').getByRole('button')).toBeVisible();
+    await expect.poll(() => offCenter(page, 'story')).toBeLessThan(2);
+    expect(await door(page, 'fashion-designer').evaluate((spot) => getComputedStyle(spot).transform)).toBe('none');
+  };
+
+  await replay.click();
+  await expect(page.getByText('“PORTFOLIO”')).toBeVisible({ timeout: 10_000 });
+  await scrollTo(0.5);
+  await page.waitForTimeout(700);
+  await page.getByRole('button', { name: 'Skip intro' }).click();
+  await wallIsWhole();
+
+  await replay.click();
+  await expect(page.getByText('“PORTFOLIO”')).toBeVisible({ timeout: 10_000 });
+  await scrollTo(1);
+  await wallIsWhole();
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Skip intro' })).toBeHidden();
+});
+
 test('scrolling and the arrow keys move along the wall', async ({ page }) => {
   await page.goto('/#story');
   const next = page.viewportSize()!.width > 760 ? 'fashion-designer' : 'web-developer';
