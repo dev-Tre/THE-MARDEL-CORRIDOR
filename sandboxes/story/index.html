@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Story door sandbox</title>
+<meta name="claude:search" content="Motion sandbox for the Story door of a portfolio site. A tall arched paper door with a rust-red cross and a big pencil. Press the door and the pencil lifts off, writes a line, goes back to its place, turns like a key in its own keyhole, and the door swings open. The page is a pale concrete wall with the door standing on a thin line.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <button class="doorway" id="door" type="button" aria-label="Story door" aria-expanded="false">
+    <span class="room" id="room"></span>
+    <span class="leaf" id="leaf">
+      <img src="assets/door.webp" alt="">
+      <svg viewBox="0 0 1028 2268" aria-hidden="true">
+        <!-- Stand-in scribble. Tre's traced handwriting replaces this one path. -->
+        <path id="line" d="M180 1490 L176 1489 L173 1488 L170 1485 L168 1481 L166 1476 L166 1470 L167 1464 L168 1458 L171 1451 L175 1446 L180 1441 L186 1437 L193 1434 L200 1432 L207 1431 L214 1432 L221 1434 L228 1438 L233 1442 L238 1447 L242 1453 L245 1460 L247 1466 L248 1473 L247 1479 L246 1484 L244 1488 L241 1492 L237 1494 L234 1495 L230 1494 L227 1490 L224 1485 L222 1478 L220 1469 L220 1459 L220 1449 L222 1438 L225 1427 L229 1418 L234 1409 L240 1402 L246 1396 L253 1393 L261 1392 L268 1393 L275 1397 L281 1402 L287 1410 L292 1419 L296 1429 L299 1439 L301 1450 L301 1461 L301 1471 L300 1480 L297 1487 L294 1493 L291 1496 L288 1498 L284 1497 L281 1495 L278 1493 L275 1489 L274 1484 L274 1479 L274 1474 L276 1468 L279 1463 L283 1457 L288 1453 L294 1449 L300 1446 L307 1445 L314 1444 L322 1445 L329 1446 L335 1449 L341 1453 L346 1457 L350 1463 L353 1468 L355 1474 L355 1479 L355 1484 L353 1489 L351 1493 L348 1495 L345 1497 L341 1498 L338 1497 L334 1495 L331 1491 L329 1487 L328 1481 L327 1475 L328 1468 L330 1461 L333 1455 L337 1448 L342 1443 L347 1438 L354 1435 L361 1433 L368 1432 L375 1432 L382 1434 L389 1438 L395 1442 L400 1447 L404 1453 L407 1460 L408 1467 L409 1473 L409 1479 L407 1485 L405 1489 L402 1492 L399 1494 L395 1495 L391 1493 L388 1490 L385 1484 L383 1476 L381 1466 L381 1455 L382 1444 L383 1432 L386 1420 L390 1410 L395 1400 L401 1392 L408 1386 L415 1382 L422 1381 L429 1382 L436 1385 L443 1391 L448 1399 L453 1408 L457 1419 L460 1430 L462 1441 L463 1453 L462 1463 L461 1472 L459 1480 L456 1486 L452 1489 L449 1490 L445 1489 L442 1487 L439 1484 L437 1481 L435 1476 L435 1470 L435 1465 L437 1459 L440 1453 L444 1448 L449 1443 L455 1439 L461 1436 L468 1434 L476 1434 L483 1434 L490 1436 L496 1438 L502 1442 L507 1446 L511 1451 L514 1457 L516 1462 L516 1468 L516 1473 L515 1477 L512 1481 L509 1483 L506 1485 L503 1485 L499 1485 L496 1483 L493 1479 L490 1475 L489 1469 L489 1464 L489 1457 L491 1451 L494 1444 L498 1438 L503 1433 L509 1429 L515 1425 L522 1423 L529 1422 L537 1423 L544 1425 L550 1428 L556 1432 L561 1437 L565 1443 L568 1449 L570 1456 L570 1462 L570 1467 L568 1473 L566 1477 L563 1480 L560 1482 L556 1482 L553 1482 L549 1480 L546 1477 L544 1473 L543 1469 L542 1464 L543 1458 L545 1452 L548 1447 L552 1442 L557 1437 L562 1433 L569 1430 L576 1429 L583 1428 L590 1429 L597 1430 L604 1433 L610 1437 L615 1442 L619 1447 L622 1452 L623 1458 L624 1463 L624 1469 L622 1473 L620 1477 L617 1480 L614 1482 L610 1482"/>
+      </svg>
+      <span class="carry" id="shadow"><img src="assets/pencil-shadow.webp" alt=""></span>
+      <span class="carry" id="carry"><img id="pencil" src="assets/pencil.webp" alt=""></span>
+    </span>
+  </button>
+  <aside>
+    <h1>Story of Me</h1>
+    <p id="hint" aria-live="polite">Press the door to open it.</p>
+  </aside>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="door.js"></script>
+</body>
+</html>

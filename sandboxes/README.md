@@ -21,3 +21,15 @@ All artwork is Tre's, taken as is from the finished doors file (`Designed Doors.
 - The three clips are GIF exports with a GIFRUN watermark. Tre is fine with them as they are.
 - The TV static clip came from the web. Its owner is unknown, so it needs a license check or a replacement before launch.
 - The paper overlay is not built yet. It waits for Tre's footage.
+
+## Story (door 9)
+
+- Pressing the door plays one sequence: the pencil lifts off, writes a line, goes home, turns like a key in its own keyhole, springs back, and the door swings open. Pressing during it skips ahead; pressing the open door closes it.
+- `door.webp` and `pencil.webp` are the two halves of the same artboard, split so the paper is whole under the pencil. The three small arches are real holes, so the wall shows through them.
+- With reduced motion, the line appears and the door fades.
+
+**Notes**
+
+- The written line is a stand-in scribble. Tre's traced handwriting replaces the one `#line` path in `index.html`; the pencil follows whatever path is there.
+- The orange behind the door is a flat fill until the room is built in Phase 4.
+- The red margin line ran past the bottom of the door on the artboard and is trimmed at the edge.
