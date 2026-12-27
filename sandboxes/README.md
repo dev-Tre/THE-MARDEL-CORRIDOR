@@ -11,12 +11,13 @@ All artwork is Tre's, taken as is from the finished doors file (`Designed Doors.
 ## Cinematography (door 7)
 
 - Three clips play inside the three frames. They load only when the door is on screen.
-- Pressing the sofa logo flips it: front means the clips are on, back means they are off.
-- Between presses the logo either keeps spinning or stays still. Tre picks one, then the switch goes away.
+- Pressing the sofa logo shuts the clips off with Tre's TV static clip: static, white flash, a line, a dot, dark. Pressing again plays the same frames backwards and the clips return.
+- The static is stored as one picture of 26 frames (`tv-static.webp`, 5 x 6 grid, 60 ms each), because browsers can't play video backwards reliably. Pressing midway simply turns it around.
+- The logo never stops spinning. A press makes it whip around, then it eases back to its slow turn.
 - With reduced motion, the door opens on its stills, the logo never turns, and pressing it still plays and pauses the clips.
 
-**Stand-ins to replace**
+**Notes**
 
-- All three clips are 520 px GIF exports with a GIFRUN watermark. They need the original video files.
-- The bottom frame's still (the TV that says "He's immorally graceful") does not appear in any clip sent so far. `clip-bottom` is a different clip from The Making of The Faith Surfer.
+- The three clips are GIF exports with a GIFRUN watermark. Tre is fine with them as they are.
+- The TV static clip came from the web. Its owner is unknown, so it needs a license check or a replacement before launch.
 - The paper overlay is not built yet. It waits for Tre's footage.

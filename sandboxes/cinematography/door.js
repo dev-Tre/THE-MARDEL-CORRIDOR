@@ -3,12 +3,22 @@
   const button = document.getElementById('switch');
   const logo = document.getElementById('logo');
   const hint = document.getElementById('hint');
-  const modes = document.getElementById('modes');
   const screens = [...door.querySelectorAll('.screen')];
+  const canvases = [...door.querySelectorAll('.static')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   const SPIN_SECONDS = 14; // one full slow turn
-  const FLIP_SECONDS = 0.8;
+  const WHIP = 14; // how many times faster the logo turns when pressed
+
+  // The TV static: 26 frames in a 5 x 6 grid. The last frame is the dark screen.
+  const FRAMES = 26;
+  const COLUMNS = 5;
+  const FRAME_WIDTH = 480;
+  const FRAME_HEIGHT = 270;
+  const FRAME_SECONDS = 0.06;
+
+  let on = !reduced.matches;
+  let inView = false;
 
   // The artwork is a flat picture, so copies of it stacked front to back
   // stop it from vanishing when it turns side-on.
@@ -22,18 +32,39 @@
     logo.append(layer);
   }
 
-  let on = !reduced.matches;
-  let inView = false;
-  let angle = { y: 0 };
-  let flip;
+  const angle = { y: 0 };
   const turn = () => { logo.style.transform = `rotateY(${angle.y}deg)`; };
+  const spin = gsap.to(angle, {
+    y: 360, duration: SPIN_SECONDS, ease: 'none', repeat: -1, onUpdate: turn, paused: true,
+  });
 
-  const mode = () => modes.querySelector('input:checked').value;
+  // power: 0 is the clip playing, FRAMES is the screen fully off.
+  // Each screen starts one frame after the one above it.
+  const power = { at: 0 };
+  const END = FRAMES + screens.length - 1;
+  const sheet = new Image();
+
+  function drawStatic() {
+    canvases.forEach((canvas, i) => {
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const frame = Math.min(FRAMES, Math.floor(power.at) - i);
+      if (frame < 1 || !sheet.naturalWidth) return;
+      const n = frame - 1;
+      const x = (n % COLUMNS) * FRAME_WIDTH + (FRAME_WIDTH - canvas.width) / 2;
+      const y = Math.floor(n / COLUMNS) * FRAME_HEIGHT;
+      ctx.globalAlpha = Math.min(1, frame / 3); // the first two frames let the clip show through
+      ctx.drawImage(sheet, x, y, canvas.width, canvas.height, 0, 0, canvas.width, canvas.height);
+    });
+  }
+  sheet.onload = drawStatic;
+  sheet.src = 'assets/tv-static.webp';
 
   function syncVideos() {
+    const showing = reduced.matches ? on : power.at < END;
     for (const v of screens) {
       // A refused play (iPhone Low Power Mode) just leaves the still showing.
-      if (on && inView) v.play().catch(() => {});
+      if (showing && inView) v.play().catch(() => {});
       else v.pause();
     }
   }
@@ -45,51 +76,53 @@
       : 'Press the sofa logo to turn the clips on.';
   }
 
-  function rest() {
-    if (on && mode() === 'spin' && !reduced.matches) {
-      gsap.to(angle, { y: '+=360', duration: SPIN_SECONDS, ease: 'none', repeat: -1, onUpdate: turn });
+  // With reduced motion there is no static and no spin: the clips play or pause on their stills.
+  function reset() {
+    on = !reduced.matches;
+    gsap.killTweensOf([power, spin]);
+    power.at = 0;
+    drawStatic();
+    spin.timeScale(1);
+    if (reduced.matches) {
+      spin.pause(0);
+      turn();
+    } else {
+      spin.play();
     }
+    describe();
+    syncVideos();
   }
 
-  // Front of the logo means on, back means off. Always turns forward, at least a third of the way.
-  function nextAngle() {
-    const face = on ? 0 : 180;
-    const from = angle.y + 120;
-    return from + ((((face - from) % 360) + 360) % 360);
-  }
+  function press() {
+    on = !on;
+    describe();
+    if (reduced.matches) {
+      syncVideos();
+      return;
+    }
 
-  function setScreens(animate) {
-    gsap.killTweensOf(screens);
-    if (on) syncVideos();
-    gsap.to(screens, {
-      // With reduced motion the clips pause on their stills instead of going dark.
-      opacity: on || reduced.matches ? 1 : 0,
-      duration: animate ? 0.18 : 0,
-      stagger: animate ? 0.09 : 0,
+    gsap.killTweensOf(spin);
+    gsap.to(spin, {
+      keyframes: [
+        { timeScale: WHIP, duration: 0.25, ease: 'power2.out' },
+        { timeScale: 1, duration: 0.95, ease: 'power2.out' },
+      ],
+    });
+
+    const target = on ? 0 : END;
+    gsap.killTweensOf(power);
+    gsap.to(power, {
+      at: target,
+      duration: Math.abs(target - power.at) * FRAME_SECONDS,
       ease: 'none',
+      onStart: syncVideos,
+      onUpdate: drawStatic,
       onComplete: syncVideos,
     });
   }
 
-  function settle(animate) {
-    flip?.kill();
-    gsap.killTweensOf(angle);
-    describe();
-    if (!animate || reduced.matches) {
-      angle.y = on || reduced.matches ? 0 : 180;
-      turn();
-      setScreens(false);
-      rest();
-      return;
-    }
-    flip = gsap.timeline({ onComplete: rest })
-      .to(angle, { y: nextAngle(), duration: FLIP_SECONDS, ease: 'power3.inOut', onUpdate: turn })
-      .call(setScreens, [true], FLIP_SECONDS / 2);
-  }
-
-  button.addEventListener('click', () => { on = !on; settle(true); });
-  modes.addEventListener('change', () => { if (on) settle(true); });
-  reduced.addEventListener('change', () => { on = !reduced.matches; settle(false); });
+  button.addEventListener('click', press);
+  reduced.addEventListener('change', reset);
 
   const watcher = new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;
@@ -97,5 +130,5 @@
   });
   watcher.observe(door);
 
-  settle(false);
+  reset();
 }
