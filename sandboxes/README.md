@@ -72,3 +72,15 @@ All artwork is Tre's, taken as is from the finished doors file (`Designed Doors.
 **Notes**
 
 - The diameter sign in the Twist Top dimensions shows as a crossed box in the source file, because its font has no such character. It needs a fix in Illustrator.
+
+## Photographer (door 6)
+
+- Five photos slide through the viewfinder from left to right, one every 4.4 seconds: the playground photo already on the door, then four more of Tre's, taking turns between color and black and white. The grid lines and zoom buttons stay put on top. It is all CSS.
+- The head at the bottom left turns once with every photo.
+- The shutter button is the knob. It presses in, the viewfinder blinks as if it took the picture, and the phone swings open. Pressing the open door, or Escape, closes it.
+- With reduced motion, the door stays as drawn and fades when the shutter is pressed.
+
+**Notes**
+
+- The photos are only cropped to the viewfinder's shape, at 960 x 1521. The van photo is cropped tighter so the road sign, which names a place, is not in it. Location data is stripped from all of them.
+- The bronze behind the door is the Photographer accent color from the spec, until the room is built.
