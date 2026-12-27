@@ -33,3 +33,10 @@ All artwork is Tre's, taken as is from the finished doors file (`Designed Doors.
 - The words are Tre's own handwriting, traced from a photo of a notebook page: 37 pen strokes in writing order, one path each inside `#writing`. The pencil draws each one and hops between them. `INK_SPEED` and `HOP_SECONDS` in `door.js` set the pace.
 - The orange behind the door is a flat fill until the room is built in Phase 4.
 - The red margin line ran past the bottom of the door on the artboard and is trimmed at the edge.
+
+## Engineer (door 4)
+
+- Each letter of the name is its own piece and rides one wave that travels left to right.
+- The green dashes run along the four bands Tre drew. The head doesn't move.
+- On the circuit panel, the three cream dots run the wire as current, going out of sight inside the parts. The LED rays blink in turn, the red dot pulses, and the scope line draws itself from AC wave to flat DC.
+- Almost all of it is CSS. Only the current uses `door.js`. With reduced motion, the door is exactly as drawn.
