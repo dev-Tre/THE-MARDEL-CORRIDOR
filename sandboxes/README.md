@@ -57,6 +57,7 @@ All artwork is Tre's, taken as is from the finished doors file (`Designed Doors.
 **Notes**
 
 - The mannequin is Tre's photo cut at its own wooden joints: head, upper arm, forearm. The small patch of thigh hidden behind the hand is filled with wood copied from just below it.
+- The zipper bird's left wing is solid black in the PDF. At Tre's request it uses the same metal gradient as the right wing here.
 - The navy behind the door is the Fashion color from the spec, until the room is built.
 
 ## Industrial Designer (door 5)
