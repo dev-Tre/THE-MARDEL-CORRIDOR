@@ -1,0 +1,85 @@
+/* Sizes from DESIGN_SPEC section 5.2: 200 px doors, a 250 px Story door, 140 px apart, standing on one line at 72%. */
+.stage {
+  --door: 200px;
+  --story: 250px;
+  --gap: 140px;
+  --baseline: 72svh;
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100svh;
+  overflow: hidden;
+  touch-action: pan-y;
+  animation: arrive .6s ease-out;
+}
+@keyframes arrive { from { opacity: 0; } }
+
+.scene { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.track {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--gap);
+  height: var(--baseline);
+  width: max-content;
+}
+.line { position: absolute; left: 0; right: 0; top: var(--baseline); height: 1px; background: var(--color-rule); }
+
+.spot { position: relative; flex: none; width: var(--door); transition: opacity .45s; }
+.story { --door: var(--story); }
+.away { opacity: 0; pointer-events: none; }
+
+/* The door leans a little with the pointer, and steps forward under it. */
+.lean {
+  transform: perspective(900px) rotateY(var(--lean, 0deg));
+  transform-origin: 50% 100%;
+  filter: drop-shadow(6px 6px 6px rgb(40 30 20 / 16%));
+}
+.step { transition: transform .45s cubic-bezier(.2, .8, .2, 1); transform-origin: 50% 100%; }
+@media (hover: hover) {
+  .spot:not(.near):hover .step { transform: scale(1.025); }
+}
+.spot:not(.near):focus-within .step { transform: scale(1.025); }
+.contact {
+  position: absolute;
+  left: 2%;
+  right: -4%;
+  bottom: -6px;
+  height: 12px;
+  background: radial-gradient(closest-side, rgb(24 24 24 / 28%), transparent);
+}
+
+.label {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 18px);
+  translate: -50%;
+  white-space: nowrap;
+  font-size: 16px;
+  opacity: 0;
+  transition: opacity .3s;
+}
+.active .label, .spot:hover .label, .spot:focus-within .label { opacity: 1; }
+.near .label { opacity: 0 !important; }
+
+.greeting { position: absolute; left: 20px; top: calc(var(--baseline) + 48px); width: min(440px, 50vw - 180px); }
+.index { position: absolute; right: 20px; top: calc(var(--baseline) + 24px); }
+
+/* What you read once you have walked up to a door. */
+.panel { position: absolute; z-index: 2; width: 260px; animation: arrive .4s .35s ease-out backwards; }
+
+.veil { position: fixed; inset: 0; z-index: 30; }
+
+@media (max-height: 800px) {
+  .stage { --door: 160px; --story: 200px; --gap: 110px; --baseline: 68svh; }
+}
+@media (max-width: 760px) {
+  .stage { --door: 150px; --story: 188px; --gap: 64px; --baseline: 66svh; }
+  /* On a phone the Story door comes first. */
+  .story { order: -1; }
+  .number, .index { display: none; }
+  .greeting { top: calc(var(--baseline) + 60px); width: calc(100vw - 40px); }
+  .panel { left: 20px !important; right: 20px; width: auto; bottom: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage, .panel { animation: none; }
+  .step, .spot, .label { transition: none; }
+}

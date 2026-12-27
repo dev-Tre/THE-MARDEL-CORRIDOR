@@ -1,0 +1,39 @@
+.full { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Each letter rides the same wave, a little later the further right it sits. */
+.letter { position: absolute; animation: wave 1.3s ease-in-out infinite alternate; will-change: transform; }
+@keyframes wave {
+  from { transform: translateY(-1.5cqw) rotate(-1.4deg); }
+  to { transform: translateY(1.5cqw) rotate(1.4deg); }
+}
+
+.full path { fill: none; }
+
+/* 18 px dashes, 12 px gaps, as drawn. Moving by one full pair loops without a jump. */
+.bands { stroke: #86aa66; stroke-width: 7; stroke-dasharray: 18 12; }
+.bands path { animation: orbit .55s linear infinite; }
+@keyframes orbit { to { stroke-dashoffset: -30; } }
+
+.leds { stroke: #0f0; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.leds path { animation: blink 1.5s linear infinite; }
+.leds path:nth-child(2) { animation-delay: .25s; }
+.leds path:nth-child(3) { animation-delay: .5s; }
+@keyframes blink { 0%, 45% { opacity: 1; } 60%, 85% { opacity: .15; } 100% { opacity: 1; } }
+
+.alarm { fill: #ce4e37; animation: pulse 1.2s ease-in-out infinite alternate; }
+@keyframes pulse { to { opacity: .35; } }
+
+/* The scope line draws itself from wavy to flat, holds, then wipes away. */
+.trace { stroke: #fbb03b; stroke-width: 3; stroke-opacity: .5; stroke-dasharray: 1 1; animation: scope 7s linear infinite; }
+@keyframes scope {
+  0% { stroke-dashoffset: 1; }
+  55%, 75% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -1; }
+}
+
+.current { fill: #e8d9b6; }
+
+/* Without motion the door is exactly as drawn. */
+@media (prefers-reduced-motion: reduce) {
+  .letter, .full * { animation: none !important; }
+}

@@ -1,0 +1,45 @@
+.layer { position: fixed; inset: 0; height: 100svh; z-index: 20; overflow: hidden; background: #14110f; pointer-events: none; }
+.streaks { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* One long ruled sheet, two screens tall. The first screen holds the title; the pencil draws on the second. */
+.sheet {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 200svh;
+  visibility: hidden;
+  background:
+    linear-gradient(#e39a9a, #e39a9a) var(--margin) 0 / 2px 100% no-repeat,
+    repeating-linear-gradient(transparent 0 38px, #9fb7d9 38px 40px),
+    var(--color-paper);
+  --margin: clamp(56px, 10.4vw, 150px);
+}
+/* Holes shaped like doors, with the wall showing through. */
+.hole {
+  position: absolute;
+  left: calc(var(--margin) * .32);
+  width: clamp(18px, 3vw, 44px);
+  aspect-ratio: 44 / 92;
+  border-radius: 50% 50% 0 0 / 24% 24% 0 0;
+  background: var(--color-wall);
+  box-shadow: inset 2px 3px 3px rgb(40 30 20 / 22%);
+}
+.title {
+  position: absolute;
+  inset: 0 0 auto var(--margin);
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  font-size: clamp(38px, 9.6vw, 128px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.03em;
+}
+.hint { position: absolute; left: 0; right: 0; bottom: 24px; text-align: center; font-size: 16px; opacity: 0; }
+
+.door { position: absolute; }
+.door > * { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.sketch { overflow: visible; }
+.sketch path { fill: none; stroke: #46262c; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.painted { opacity: 0; }
+
+.skip { position: fixed; right: 20px; bottom: 20px; z-index: 21; padding: 10px 14px; background: var(--color-wall); color: var(--color-ink); font-size: 16px; cursor: pointer; }

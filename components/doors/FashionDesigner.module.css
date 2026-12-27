@@ -1,0 +1,73 @@
+.full { position: absolute; inset: 0; width: 100%; height: 100%; }
+img.full { pointer-events: none; }
+.mannequin, .zipper {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+:is(.mannequin, .zipper):focus-visible { outline: 2px solid #efece6; outline-offset: 2px; }
+
+/* The tapes slide along their own slopes. The wood grain is laid over them, as in the artwork,
+   and the hoodie is a window onto a brighter set of the same tapes. */
+.tapes { clip-path: inset(3.226% 4.227% 3.648% 4.429%); background: #000; isolation: isolate; }
+.hoodie { background: #010202; }
+.hoodie { pointer-events: none; }
+.hoodie .tape { opacity: .76; }
+.tape {
+  position: absolute;
+  width: 174.67%;
+  aspect-ratio: 1965 / 132.8;
+  background: url("/doors/fashion/tape.webp") 0 0 / 100% 100%;
+  transform-origin: 0 100%;
+  transform: rotate(var(--slope));
+  animation: measure 11s ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes measure {
+  0%, 6% { transform: rotate(var(--slope)) translateX(0); }
+  50%, 56% { transform: rotate(var(--slope)) translateX(var(--pull)); }
+  100% { transform: rotate(var(--slope)) translateX(0); }
+}
+.wood {
+  position: absolute;
+  left: -7.992%;
+  top: 1.831%;
+  width: 116.953%;
+  height: 95%;
+  background: url("/doors/fashion/wood.webp") 0 0 / 100% 100%;
+  mix-blend-mode: multiply;
+}
+
+/* Each mannequin is Tre's photo cut at its own wooden joints. */
+.mannequin { top: 70.676%; width: 22.507%; aspect-ratio: 422 / 946; transform-origin: 50% 97%; }
+.mannequin img, .arm { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mannequin, .mannequin .head, .arm, .forearm { transition: transform .55s cubic-bezier(.3, 1.5, .5, 1); }
+.head { transform-origin: 43.6% 19%; }
+.arm { transform-origin: 24.6% 26%; }
+.forearm { transform-origin: 8.1% 41.4%; }
+.mannequin.up { transform: translateY(-3.4cqw) scale(1.06); }
+.heart.up .head { transform: rotate(-7deg); }
+.heart.up .forearm { transform: rotate(-98deg); }
+.hips.up .head { transform: rotate(8deg); }
+.hips.up .arm { transform: rotate(35deg); }
+.hips.up .forearm { transform: rotate(-61deg); }
+.wave.up .head { transform: rotate(8deg); }
+.wave.up .arm { transform: rotate(75deg); }
+.wave.up .forearm { transform: rotate(135deg); animation: wave .38s .5s ease-in-out infinite alternate; }
+@keyframes wave { from { transform: rotate(135deg); } to { transform: rotate(158deg); } }
+
+.zipper { left: 76.489%; top: 43.145%; width: 17.067%; height: 26.2%; }
+.zipper img { position: absolute; }
+.pull { inset: 0 auto auto 0; width: 100%; }
+
+.cross { mix-blend-mode: difference; pointer-events: none; }
+
+/* Without motion the tapes stay as drawn and the mannequins simply change pose. */
+@media (prefers-reduced-motion: reduce) {
+  .tape, .wave.up .forearm { animation: none; }
+  .mannequin, .mannequin * { transition: none !important; }
+}

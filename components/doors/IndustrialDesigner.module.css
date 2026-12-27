@@ -1,0 +1,26 @@
+.full, .glass, .glass img { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* The lit panel inside the frame. Anything that runs past it is trimmed at the frame. */
+.glass { clip-path: inset(6.240% 9.244% 5.090% 9.244% round .5cqw); }
+
+/* The drawings fade out before they reach the title block, so the name stays readable. */
+.drawings {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(#000 76%, transparent 84%);
+  mask-image: linear-gradient(#000 76%, transparent 84%);
+}
+
+/* The drawing holds still for a moment, then rolls down as it comes round again. */
+.roll { position: absolute; inset: 0; animation: roll 5.5s cubic-bezier(.6, 0, .2, 1) infinite; will-change: transform; }
+@keyframes roll {
+  0%, 63% { transform: translateY(0); }
+  100% { transform: translateY(100%); }
+}
+
+.plate { position: absolute; left: 79.556%; top: 52.545%; width: 13.778%; }
+
+/* Without motion the door is exactly as drawn. */
+@media (prefers-reduced-motion: reduce) {
+  .roll { animation: none; }
+}

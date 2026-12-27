@@ -1,0 +1,76 @@
+.full { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* The viewfinder. Five photos stand in a row to the left, with the first one again at the far end
+   so the loop has no jump, and a thin dark gap between them. Each holds still, then the next one slides in from left to right. */
+.finder { position: absolute; left: 9.6%; top: 19.745%; width: 81.467%; height: 59.606%; background: #1d1d1b; overflow: hidden; }
+.reel { position: absolute; inset: 0; animation: slide 22s cubic-bezier(.6, 0, .2, 1) infinite; will-change: transform; }
+.reel img { position: absolute; top: 0; width: 100%; height: 100%; object-fit: cover; }
+.reel img:nth-child(2) { left: -103%; }
+.reel img:nth-child(3) { left: -206%; }
+.reel img:nth-child(4) { left: -309%; }
+.reel img:nth-child(5) { left: -412%; }
+.reel img:nth-child(6) { left: -515%; }
+@keyframes slide {
+  0%, 15% { transform: translateX(0); }
+  20%, 35% { transform: translateX(103%); }
+  40%, 55% { transform: translateX(206%); }
+  60%, 75% { transform: translateX(309%); }
+  80%, 95% { transform: translateX(412%); }
+  100% { transform: translateX(515%); }
+}
+.blink { position: absolute; inset: 0; background: #1d1d1b; opacity: 0; }
+
+/* The head turns once, in place, with every photo: 22 s divided by five. */
+.head {
+  position: absolute;
+  left: 15.611%;
+  top: 84.257%;
+  width: 10%;
+  aspect-ratio: 900 / 1297;
+  transform-style: preserve-3d;
+  animation: turn 4.4s cubic-bezier(.45, 0, .35, 1) infinite;
+  will-change: transform;
+}
+@keyframes turn {
+  0%, 62% { transform: perspective(95cqw) rotateY(0deg); }
+  100% { transform: perspective(95cqw) rotateY(360deg); }
+}
+.head i { position: absolute; inset: 0; background: url("/doors/photographer/head.webp") 0 0 / 100% 100% no-repeat; }
+/* The copies behind the front one only show while it turns, so at rest it is exactly as drawn. */
+.head i:not(:last-child) { animation: thicken 4.4s step-end infinite; }
+@keyframes thicken { 0%, 100% { opacity: 0; } 62% { opacity: 1; } }
+/* The head's grey through the middle, so it keeps its thickness for the moment it is exactly side-on. */
+.head::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - .65cqw);
+  width: 1.3cqw;
+  top: 2%;
+  bottom: 3%;
+  background: #333;
+  transform: rotateY(90deg);
+}
+
+.shutter {
+  position: absolute;
+  left: 41.467%;
+  top: 83.569%;
+  width: 17.067%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.shutter:focus-visible { outline: 2px solid #fcee21; outline-offset: 1.6cqw; }
+.shutter img { display: block; width: 100%; }
+
+/* Without motion the door is exactly as drawn, and the shutter button still opens it. */
+@media (prefers-reduced-motion: reduce) {
+  .reel, .head { animation: none; }
+  .head i { transform: none !important; }
+  .head i:not(:last-child), .head::before { display: none; }
+}

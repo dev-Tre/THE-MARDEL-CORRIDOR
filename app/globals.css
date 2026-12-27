@@ -1,0 +1,25 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-wall: #efece6;
+  --color-ink: #181818;
+  --color-rule: rgb(24 24 24 / 14%);
+  --color-paper: #f7f2e6;
+  --font-sans: var(--font-schibsted-grotesk), system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-pixel: var(--font-tiny5), ui-monospace, monospace;
+}
+
+:root { color-scheme: light; }
+html { background: var(--color-wall); scrollbar-width: none; -webkit-text-size-adjust: 100%; }
+html::-webkit-scrollbar { display: none; }
+body { color: var(--color-ink); font-family: var(--font-sans); }
+
+.pixel { font-family: var(--font-pixel); letter-spacing: .04em; text-transform: uppercase; }
+:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 4px; }
+
+/* Doors out of sight hold still, so a phone only animates what is on the screen. */
+[data-running='false'] * { animation-play-state: paused !important; }
+
+/* Set before the first paint for anyone who has already seen the intro. */
+html[data-intro='seen'] [data-intro-layer] { display: none; }

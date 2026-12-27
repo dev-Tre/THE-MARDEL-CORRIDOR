@@ -1,0 +1,13 @@
+/* One door: the room behind it, and the leaf that swings open on its left edge. */
+.doorway { position: relative; width: 100%; perspective: calc(var(--door) * 3.2); }
+.room { position: absolute; inset: 0 .4%; opacity: 0; }
+.leaf { position: absolute; inset: 0; transform-origin: 0 50%; }
+
+/* The whole artboard, so everything on a door uses the artboard's own coordinates. */
+.face { position: absolute; container-type: inline-size; isolation: isolate; user-select: none; -webkit-user-select: none; }
+.face img { -webkit-user-drag: none; max-width: none; }
+
+/* On the wall a door is one big button. Up close, its own parts take over. */
+.cover { position: absolute; inset: 0; cursor: pointer; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+.near .leaf { cursor: pointer; }
+.knobbed .leaf { cursor: default; }

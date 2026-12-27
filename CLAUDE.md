@@ -29,26 +29,34 @@ The build moves in phases: 0 calibration, 1 spec, 2 SVG doors and assets, 3 play
 - Playwright for checks at every milestone
 - Vercel for hosting
 
-Commands and folder layout get filled in when Phase 4A scaffolds the app. Planned layout:
+Framer Motion and Sanity are not installed yet. Add Framer Motion when a room needs it, and Sanity in the phase that brings in content; until then `content/corridor.ts` holds the few words on the wall and stands in for Sanity's Site Settings.
+
+Commands: `npm run dev`, `npm run lint`, `npm run typecheck`, `npm run build`, `npm test` (Playwright, against the built site, so build first).
 
 ```
 app/
-  (corridor)/page.tsx        the intro and the wall
-  rooms/[room]/page.tsx      one route per door
-  studio/[[...tool]]/        embedded Sanity Studio
+  page.tsx                   the intro and the wall
+  rooms/[room]/page.tsx      one route per door (placeholders until 4B)
 components/
-  global/                    grain, cursor, clock, scramble text, mask reveal, viewer
-  rooms/<room>/              room-specific pieces
-lib/sanity/                  client, queries, image helpers
-sanity/schemas/              content types from DESIGN_SPEC section 7
-public/                      fonts are not here; they load through next/font
+  corridor/                  the wall: camera, scrolling, walking up to a door
+  intro/                     streaks, ruled paper, the pencil drawing
+  doors/                     one face per door, its motion (*.motion.ts), and Door.tsx, which opens them
+  global/                    clock and other shared pieces
+content/corridor.ts          words and door order until Sanity
+lib/rooms.ts                 the eight rooms: names, colors, artwork sizes
+public/doors/                Tre's door art, as sized for the site
+sandboxes/                   the Phase 3 door studies; not part of the site
+tests/                       Playwright
 docs/                        spec, asset checklist, audit
 ```
+
+Add `?intro` to the address to replay the intro.
 
 ## Build rules
 
 - **Fonts** load only through `next/font/google`, using the locked list in DESIGN_SPEC section 3. Do not add fonts.
-- **Colors** come from the room palettes in DESIGN_SPEC section 3, set as Tailwind theme tokens per room.
+- **Colors** come from the room palettes in DESIGN_SPEC section 3, set as Tailwind theme tokens per room. The corridor is quiet sunlit concrete (#EFECE6 wall, one 1 px baseline, #181818 ink), not dark, and never uses `backdrop-filter`.
+- **Proportions** (gutters, type sizes, tracking, rules, clock) follow the locked "Measured reference proportions" table in DESIGN_SPEC section 3. Do not eyeball them.
 - **Content** always comes from Sanity. Never hardcode project text, images or story copy in components.
 - **Video** is WebM with an MP4 fallback. Never GIF. Lazy-load, muted, short loops.
 - **Motion** must respect `prefers-reduced-motion` with a plain fallback that keeps every feature usable.
