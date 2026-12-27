@@ -45,6 +45,25 @@ main {
 }
 .art > img { position: absolute; inset: 0; width: 100%; height: 100%; }
 
+/* The empty screen in the middle of the door, 870 x 488 px on the artboard. */
+.game {
+  position: absolute;
+  left: 11.289%;
+  top: 28.941%;
+  width: 77.333%;
+  aspect-ratio: 870 / 488;
+  padding: 0;
+  border: 0;
+  border-radius: 4.85cqw;
+  overflow: hidden;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.game:focus-visible { outline: 2px solid #a7886a; outline-offset: 2px; }
+.game canvas { display: block; width: 100%; height: 100%; }
+
 /* One slow turn every 16 seconds. The heads start a little apart so they never all go thin at once. */
 .head {
   position: absolute;

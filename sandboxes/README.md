@@ -44,8 +44,9 @@ All artwork is Tre's, taken as is from the finished doors file (`Designed Doors.
 ## Web Developer (door 1)
 
 - The three heads each turn slowly all the way around, 16 seconds a turn, starting a little apart.
+- The screen in the middle holds a small runner game (`game.js`), a nod to the browser one you get with no internet. It is drawn only with this door's own parts: the head runs and jumps the door's keyholes. It plays itself until someone presses, taps, or uses the space bar or up arrow. Five seconds after a crash it goes back to playing itself.
 - Each head is a stack of the same picture, like the sofa logo. `DEPTH` in `door.js` sets how thick it looks. A plain grey strip through the middle keeps it from vanishing when it is exactly side-on.
-- With reduced motion, the door is exactly as drawn.
+- With reduced motion, the heads stay still and the game waits, not moving, until someone presses it.
 
 ## Fashion Designer (door 3)
 
